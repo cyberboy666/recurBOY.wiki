@@ -83,4 +83,73 @@ while the recurBOY is running you can also access files on the recurBOY from you
 
 if your rpi_zero has wifi you can connect it to your home wifi and use this network to ssh from your computer. 
 
+<details><summary>how to connect your rpi to wifi</summary>
 
+- power down recurBOY, remove the sd-card and put it into a computer
+- open the `boot` partition and create a new file called: `wpa_supplicant.conf` with content:
+
+```
+country=YOUR_COUNTRY_CODE
+ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
+update_config=1
+
+network={
+    ssid="YOUR_SSID"
+    psk="YOUR_PASSWORD"
+    key_mgmt=WPA-PSK
+}
+```
+
+_NOTE: for security reasons you should change the default password into your pi if you are connecting it to a wireless network_
+
+</details>
+
+if you are not on a wifi network or your pi_zero does not have wifi you can still create a wired network connection:
+
+- with the sd-card in the recurBOY connect the DATA-MICRO-USB (middle one) to your computer using a micro-usb cable
+- after the recurBOY powers on it should establish a network connection with the computer - you can test this by entering `ping raspberrypi.local` into your computers terminal (if this does not work you may need to disable firewall)
+- now you can ssh into the recurBOY by running `ssh pi@raspberrypi.local` and entering `raspberry` as the password
+- to copy files across a network you can use `scp` for example:
+
+```
+scp ~/Videos/a_video.mkv pi@raspberrypi.local:/home/pi/Videos/
+```
+
+_NOTE: if you are running windows you may need to install [putty](https://putty.org/) first_
+
+## my recurBOY has a few lines of random pixels on side/top of the display - how do i fix this?
+
+this is due to some batches of displays being slightly different from others. it can be fixed by modifying a few lines in the `display.py` code - you can get here by following the __ssh__ / __mounting sd-card on linux__ guides above :
+
+you need to edit [these](https://github.com/cyberboy666/recurBOY/blob/main/software/display.py#L16-L17) lines in the file `/home/pi/recurBoy/software/display.py` :
+
+```
+WIDTH = 130 #128
+HEIGHT = 161 #160
+```
+
+_NOTE: in the next software update i plan to make this switchable within the recurBOY app - see [this issue](https://github.com/cyberboy666/recurBOY/issues/29)_
+
+## how do i use the 16pin eurorack footprint on the pcb to power recurBOY ?
+
+this was added as an optional extra / after-thought and is not very well documented. but you can power recurBOY through a 16pin eurorack header _IF your eurorack power supply already sends +5v_ - attach the header like this:
+
+![image](https://github.com/cyberboy666/recurBOY/assets/12017938/87730257-689d-49e6-9545-77b520926ba7)
+ 
+_NOTE: there is a good suggestion [here](https://github.com/cyberboy666/recurBOY/issues/26) to update this to be in line with other modules / be clearer what the orientation should be - i will try implement this in a future revision _
+
+## i have added a lot of custom videos / shaders to recurBOY but they are not all showing up ?
+
+there is currently a [bug preventing long lists of file names](https://github.com/cyberboy666/recurBOY/issues/3) being displayed correctly - i will have this issue fixed in the next software update
+
+## what usb-cameras are supported by the recurBOY ?
+
+recurBOY can process external video by attaching a usb camera / capture card to the OTG cable before powering it up. this was originally a 'hidden' feature as i did not expect the pi_zero to be able to process video input over usb - i was pleasantly surprised with the inputs i tested however i can not test everything.
+
+the two types of inputs that i have seen working with recurBOY are:
+- [EASYCAP USB 2.0 Capture Digital Video Converter](https://www.aliexpress.com/item/1005004523843709.html)
+- an old logitech webcam i found at the tip
+ 
+feel free to update this list if you have tested more.
+
+if you are using a lot of external video input consider upgrading your pi_zero to a pi_zero2 which should have more resources for usb-capture
