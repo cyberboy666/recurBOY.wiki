@@ -4,11 +4,17 @@ despite my best efforts, since the recurBOY is software running on a small compu
 
 ## my recurBOY doesnt start / is stuck on color-gradient
 
+<details><summary>my recurBOY doesnt start / is stuck on color-gradient</summary>
+
 this can happen if the operating system / file system gets corrupted - the easiest way to restore your recurBOY from this is to reflash the image to the sd-card - see next entry. one of the most common reasons this happens is if the rpi computer is unplugged while in the middle of a write operation. a good way to avoid this happening is by always safely shutting down the recurBOY before removing power by holding down the PLAY/PAUSE until the screen turns white.
 
 _i have had reports of corrupted file systems despite safe power downs - possibly related to long use of usb-camera inputs - if you think you can reproduce this happening reliability please open an issue here and i will try to fix it_
 
+</details>
+
 ## how to reflash the recurBOY image
+
+<details><summary>how to reflash the recurBOY image</summary>
 
 - download the lastest image - link can be found on the [releases page](https://github.com/cyberboy666/recurBOY/releases) - be aware that it is a 1.8gb file and may take some time.
 - download a program to burn the image to the sd card - i use [etcher](https://www.balena.io/etcher/) (but there are others including the [official raspberry pi imager](https://www.raspberrypi.com/software/) )
@@ -20,7 +26,11 @@ _NOTE: when recurBOY is booted for the first time from a new flash it will autom
 
 _NOTE: the default image outputs NTSC video - if you are in a PAL region you will also need to change this - see below_
 
+</details>
+
 ## how to change the composite video output format
+
+<details><summary>how to change the composite video output format</summary>
 
 by default the recurBOY image outputs composite video in NTSC format. if you require PAL video you can change it by following these steps:
 
@@ -60,7 +70,11 @@ sdtv_mode | result
 
 _NOTE: in the next software update i plan to make this switchable within the recurBOY app - see [this issue](https://github.com/cyberboy666/recurBOY/issues/28)_
 
+</details>
+
 ## how do i load my own videos / shaders onto the recurBOY ?
+
+<details><summary>how do i load my own videos / shaders onto the recurBOY ?</summary>
 
 ### via a usb-drive
 
@@ -117,7 +131,11 @@ scp ~/Videos/a_video.mkv pi@raspberrypi.local:/home/pi/Videos/
 
 _NOTE: if you are running windows you may need to install [putty](https://putty.org/) first_
 
+</details>
+
 ## my recurBOY has a few lines of random pixels on side/top of the display - how do i fix this?
+
+<details><summary>my recurBOY has a few lines of random pixels on side/top of the display - how do i fix this?</summary>
 
 this is due to some batches of displays being slightly different from others. it can be fixed by modifying a few lines in the `display.py` code - you can get here by following the __ssh__ / __mounting sd-card on linux__ guides above :
 
@@ -130,7 +148,11 @@ HEIGHT = 161 #160
 
 _NOTE: in the next software update i plan to make this switchable within the recurBOY app - see [this issue](https://github.com/cyberboy666/recurBOY/issues/29)_
 
+</details>
+
 ## how do i use the 16pin eurorack footprint on the pcb to power recurBOY ?
+
+<details><summary>how do i use the 16pin eurorack footprint on the pcb to power recurBOY ?</summary>
 
 this was added as an optional extra / after-thought and is not very well documented. but you can power recurBOY through a 16pin eurorack header _IF your eurorack power supply already sends +5v_ - attach the header like this:
 
@@ -142,7 +164,11 @@ _NOTE: there is a good suggestion [here](https://github.com/cyberboy666/recurBOY
 
 there is currently a [bug preventing long lists of file names](https://github.com/cyberboy666/recurBOY/issues/3) being displayed correctly - i will have this issue fixed in the next software update
 
+</details>
+
 ## what usb-cameras are supported by the recurBOY ?
+
+<details><summary>what usb-cameras are supported by the recurBOY ?</summary>
 
 recurBOY can process external video by attaching a usb camera / capture card to the OTG cable before powering it up. this was originally a 'hidden' feature as i did not expect the pi_zero to be able to process video input over usb - i was pleasantly surprised with the inputs i tested however i can not test everything.
 
@@ -153,3 +179,5 @@ the two types of inputs that i have seen working with recurBOY are:
 feel free to update this list if you have tested more.
 
 if you are using a lot of external video input consider upgrading your pi_zero to a pi_zero2 which should have more resources for usb-capture
+
+</details>
