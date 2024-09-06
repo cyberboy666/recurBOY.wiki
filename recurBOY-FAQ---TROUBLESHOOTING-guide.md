@@ -181,3 +181,17 @@ feel free to update this list if you have tested more.
 if you are using a lot of external video input consider upgrading your pi_zero to a pi_zero2 which should have more resources for usb-capture
 
 </details>
+
+## what is this extra smd ic / unlabeled footprint on the pcb?
+
+<details><summary>what is this extra smd ic / unlabeled footprint on the pcb? </summary>
+
+![image](https://github.com/user-attachments/assets/a6c6b06f-d659-4211-814f-7dd87e84f7ba)
+
+this is a dual footprint for the MCP3008 analog-to-digital ic -> its meant to give you the option to source this ic in __either__ smd or dip (not both) 
+
+this is because in some cases it is easier / cheaper to source the smd version, but also some people who are getting into diy may still prefer to source the tht version
+
+take note of the direction of the ic indicated by the arrows on the silkscreen -> direction is reversed depending on the selection
+
+</details>
