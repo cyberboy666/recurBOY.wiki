@@ -131,6 +131,7 @@ scp ~/Videos/a_video.mkv pi@raspberrypi.local:/home/pi/Videos/
 
 _NOTE: if you are running windows you may need to install [putty](https://putty.org/) first_
 
+_NOTE: when connecting via ssh you may get a message like "The ECDSA host key for raspberrypi.local has changed..." you will need to go into your known_hosts and delete the SSH-key related to your PI then try again_
 </details>
 
 ## my recurBOY has a few lines of random pixels on side/top of the display - how do i fix this?
