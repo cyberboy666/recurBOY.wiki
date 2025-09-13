@@ -32,7 +32,11 @@ _NOTE: the default image outputs NTSC video - if you are in a PAL region you wil
 
 <details><summary>how to change the composite video output format</summary>
 
-by default the recurBOY image outputs composite video in NTSC format. if you require PAL video you can change it by following these steps:
+as of firmware version v3.0.0 this can be configured in the settings menu (pressing left button to enter settings then pressing `enter` on `CVBS_TYPE` to select desired output) - note that after setting the CVBS mode the recurboy will need to be restarted to begin outputing this mode
+
+<details><summary>more configurations for composite video</summary>
+
+to access more modes you can edit the `config.txt`:
 
 - power down recurBOY and remove the sd-card.
 - put the sd card into a computer
@@ -40,7 +44,6 @@ by default the recurBOY image outputs composite video in NTSC format. if you req
 - on the top level of this partition open with a text-editor the file `config.txt`
 - locate in this file the line that says: `sdtv_mode` -> set this to `sdtv_mode=2` for PAL or `sdtv_mode=0` for NTSC
 
-<details><summary>more configurations for composite video</summary>
 
 <h2>Composite video mode options</h2>
 <h3>sdtv_mode</h3>
@@ -67,9 +70,6 @@ sdtv_mode | result
 <p>Setting <code>sdtv_disable_colourburst</code> to <code>1</code> disables colourburst on composite video output. The picture will be displayed in monochrome, but it may appear sharper.</p>
 
 </details>
-
-_NOTE: in the next software update i plan to make this switchable within the recurBOY app - see [this issue](https://github.com/cyberboy666/recurBOY/issues/28)_
-
 </details>
 
 ## how do i load my own videos / shaders onto the recurBOY ?
@@ -84,6 +84,10 @@ the easiest way to access custom content on the recurBOY is to put it onto a usb
 - put your videos/shaders file into these folders
 - while recurBOY is powered down plug the usb-stick into the OTG-USB-CABLE and the other end of cable into the inner micro-usb port on recurBOY (outer one is power only)
 - boot up recurBOY and you should see your custom content in the list
+
+### from `COPY_CONTENT` in settings menu
+
+as of firmware v3.0.0 there is a script to copy all external content from USB-DRIVE to the recurboys internal storage - just select `COPY_CONTENT` in settings menu 
 
 ### via mounting the sd-card onto a linux computer
 
@@ -138,17 +142,7 @@ _NOTE: when connecting via ssh you may get a message like "The ECDSA host key fo
 
 <details><summary>my recurBOY has a few lines of random pixels on side/top of the display - how do i fix this?</summary>
 
-this is due to some batches of displays being slightly different from others. it can be fixed by modifying a few lines in the `display.py` code - you can get here by following the __ssh__ / __mounting sd-card on linux__ guides above :
-
-you need to edit [these](https://github.com/cyberboy666/recurBOY/blob/main/software/display.py#L16-L17) lines in the file `/home/pi/recurBoy/software/display.py` :
-
-```
-WIDTH = 130 #128
-HEIGHT = 161 #160
-```
-
-_NOTE: in the next software update i plan to make this switchable within the recurBOY app - see [this issue](https://github.com/cyberboy666/recurBOY/issues/29)_
-
+this is due to some batches of displays being slightly different from others. from firmware v3.0.0 it can be fixed in the `SETTINGS` by selecting `PIXEL_OFFSET`
 </details>
 
 ## how do i use the 16pin eurorack footprint on the pcb to power recurBOY ?
@@ -157,14 +151,17 @@ _NOTE: in the next software update i plan to make this switchable within the rec
 
 this was added as an optional extra / after-thought and is not very well documented. but you can power recurBOY through a 16pin eurorack header _IF your eurorack power supply already sends +5v_ - attach the header like this:
 
+<details><summary>for pcb version less than 1.0.0:</summary>
+
 ![image](https://github.com/cyberboy666/recurBOY/assets/12017938/87730257-689d-49e6-9545-77b520926ba7)
  
-_NOTE: there is a good suggestion [here](https://github.com/cyberboy666/recurBOY/issues/26) to update this to be in line with other modules / be clearer what the orientation should be - i will try implement this in a future revision _
+</details>
+<p>
+<details><summary>for pcb version greater 1.0.0:</summary>
 
-## i have added a lot of custom videos / shaders to recurBOY but they are not all showing up ?
+<img width="1097" height="707" alt="image" src="https://github.com/user-attachments/assets/055e7c72-a47c-444f-9582-954295adb181" />
 
-there is currently a [bug preventing long lists of file names](https://github.com/cyberboy666/recurBOY/issues/3) being displayed correctly - i will have this issue fixed in the next software update
-
+</details>
 </details>
 
 ## what usb-cameras are supported by the recurBOY ?
@@ -194,5 +191,21 @@ this is a dual footprint for the MCP3008 analog-to-digital ic -> its meant to gi
 this is because in some cases it is easier / cheaper to source the smd version, but also some people who are getting into diy may still prefer to source the tht version
 
 take note of the direction of the ic indicated by the arrows on the silkscreen -> direction is reversed depending on the selection
+
+</details>
+
+## what is the default midi mapping for a korg nanokontrol2 and how do i update the midi map?
+
+<details><summary>what is the default midi mapping for a korg nanokontrol2 and how do i update the midi map?</summary>
+
+here is a layout of the default midi mapping for the controller i use:
+
+<img width="1644" height="532" alt="image" src="https://github.com/user-attachments/assets/5e57e2cd-f913-42b2-b12f-405d0c5cac14" />
+
+and here the default mapping:
+
+<img width="1644" height="532" alt="nano_kontrol_mapping" src="https://github.com/user-attachments/assets/99e541dc-b28f-425b-b38b-ee5199147c2f" />
+
+to edit the mapping you need to find the [actionMap.json](https://github.com/cyberboy666/recurBOY/blob/main/software/ofRecurBoy/bin/data/actionMap.json) file on the recurboy - this should be found in `/home/pi/openframeworks/app/myApps/ofRecurBoy/bin/data/actionMap.json` ... 
 
 </details>
